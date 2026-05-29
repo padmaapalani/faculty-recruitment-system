@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────
+# Faculty AI Recruitment System - .gitignore
+# ─────────────────────────────────────────────
+
+# !! SECURITY: NEVER commit these !!
+.env
+*.env
+.env.*
+!.env.example
+
+# ── Database ──
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments ──
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Uploaded resumes ──
+static/resumes/*.pdf
+!static/resumes/.gitkeep
+
+# ── Flask ──
+instance/
+.webassets-cache
+flask_session/
+
+# ── Testing ──
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# ── IDEs ──
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ── Build/dist ──
+build/
+dist/
+*.egg-info/
+
+# ── Render ──
+.render/
+
+# ── env ──
+.env
+
+*.db
+*.db-shm
+*.db-wal

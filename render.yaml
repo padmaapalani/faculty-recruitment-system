@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: faculty-ai-recruitment
+    env: python
+    region: oregon           # change to your preferred region
+    plan: free               # or starter for persistent disk
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --timeout 120 --bind 0.0.0.0:$PORT
+
+    # ── Environment Variables ──
+    # Set these in Render Dashboard → Environment
+    # DO NOT commit real values here
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true   # Render auto-generates a secure random value
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: ADMIN_USERNAME
+        value: admin          # Change in Render dashboard
+      - key: ADMIN_PASSWORD
+        sync: false           # Mark as secret - set in Render dashboard
+      - key: MAIL_SERVER
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USERNAME
+        sync: false           # Set in Render dashboard
+      - key: MAIL_PASSWORD
+        sync: false           # Set in Render dashboard (use App Password for Gmail)
+      - key: MAIL_SENDER
+        value: "Faculty Recruitment"
+      - key: DATABASE_PATH
+        value: "recruitment.db"
+
+    # ── Persistent disk for SQLite ──
+    # Uncomment if you upgrade to Render Starter plan ($7/month)
+    # disk:
+    #   name: recruitment-data
+    #   mountPath: /data
+    #   sizeGB: 1
+    # Then set DATABASE_PATH=/data/recruitment.db
+
+    healthCheckPath: /health

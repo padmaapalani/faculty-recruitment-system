@@ -1,0 +1,2 @@
+# This file ensures the static/resumes/ directory is tracked by git.
+# Uploaded PDF resumes are excluded via .gitignore.
